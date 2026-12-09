@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en-SG" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tunas Learning Hub | Maths &amp; English Tuition in Bedok</title>
+  <meta name="description" content="Small-group Maths and English tuition for P1 to Sec 4 students in Bedok, Singapore. Caring tutors, max 6 students per class. Book a free trial today.">
+
+  <!-- Google Font: Nunito for headings only. Body text uses the system font stack (see style.css). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- SKIP LINK: hidden until focused with the keyboard; lets users jump past the nav -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================================================
+       1. DEMO BANNER
+       DELETE this whole <div> (and the .demo-banner CSS) for real client sites.
+       ============================================================ -->
+  <div class="demo-banner">
+    Demo website by mantapsites · Tunas Learning Hub is a fictional business
+  </div>
+
+  <!-- ============================================================
+       2. HEADER / NAV (sticky)
+       The hamburger button is only shown on small screens (CSS).
+       script.js toggles the .is-open class and aria-expanded.
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Tunas Learning Hub, back to top">
+        <span class="logo-mark" aria-hidden="true">🌱</span>
+        <span>Tunas <span class="logo-accent">Learning Hub</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#subjects">Subjects</a></li>
+          <li><a href="#fees">Fees</a></li>
+          <li><a href="#tutors">Tutors</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         3. HERO
+         Text on the left, image on the right (stacked on mobile).
+         The hero image is NOT lazy-loaded because it is visible straight away.
+         ============================================================ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Maths &amp; English tuition in Bedok</p>
+          <h1 id="hero-title">Helping P1–Sec 4 students build confidence in Maths &amp; English</h1>
+          <p class="hero-lead">
+            Small classes of up to 6, caring and experienced tutors, and a cosy centre
+            just a short walk from Bedok MRT.
+          </p>
+          <div class="hero-actions">
+            <!-- WhatsApp link: change 6500000000 to the client's number (country code 65 + 8 digits, no + or spaces) -->
+            <a class="btn btn-primary"
+               href="https://wa.me/6500000000?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20trial%20class"
+               target="_blank" rel="noopener">Book a Free Trial</a>
+            <a class="btn btn-secondary" href="#fees">View Fees</a>
+          </div>
+          <ul class="hero-points">
+            <li>✔ Max 6 students per class</li>
+            <li>✔ MOE-aligned materials</li>
+            <li>✔ Free trial class</li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=70"
+            srcset="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=70 600w,
+                    https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=70 900w,
+                    https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=70 1200w"
+            sizes="(min-width: 64rem) 560px, 100vw"
+            width="900" height="600"
+            alt="A student writing in an exercise book at a desk during a lesson">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. SUBJECTS & LEVELS
+         Grid: 1 column (mobile) → 2 (tablet) → 4 (desktop).
+         ============================================================ -->
+    <section class="section" id="subjects" aria-labelledby="subjects-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Subjects &amp; Levels</p>
+          <h2 id="subjects-title">Classes for every stage of school</h2>
+          <p>From building strong foundations in lower primary to exam-ready revision for the O-Levels.</p>
+        </header>
+
+        <div class="grid grid-4">
+          <article class="card level-card">
+            <span class="level-tag">P1–P4</span>
+            <h3>Primary</h3>
+            <p>Build strong basics and good study habits early, through hands-on practice.</p>
+            <ul class="tick-list">
+              <li>English</li>
+              <li>Mathematics</li>
+            </ul>
+          </article>
+
+          <article class="card level-card">
+            <span class="level-tag">P5–P6</span>
+            <h3>PSLE Prep</h3>
+            <p>Targeted practice on heuristics, composition and exam technique for the PSLE.</p>
+            <ul class="tick-list">
+              <li>English</li>
+              <li>Mathematics</li>
+            </ul>
+          </article>
+
+          <article class="card level-card">
+            <span class="level-tag">Sec 1–2</span>
+            <h3>Lower Secondary</h3>
+            <p>Bridge the jump from primary school and keep up with new topics with confidence.</p>
+            <ul class="tick-list">
+              <li>English</li>
+              <li>Mathematics</li>
+            </ul>
+          </article>
+
+          <article class="card level-card">
+            <span class="level-tag">Sec 3–4</span>
+            <h3>O-Level Prep</h3>
+            <p>Structured revision, timed papers and feedback to aim for a distinction.</p>
+            <ul class="tick-list">
+              <li>English</li>
+              <li>E-Math</li>
+              <li>A-Math</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. WHY CHOOSE US
+         Feature points with inline SVG icons (aria-hidden, because the
+         text next to them already says what they mean).
+         ============================================================ -->
+    <section class="section section-tint" id="why" aria-labelledby="why-title">
+      <div class="container why-inner">
+        <div class="why-media">
+          <img
+            src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=70"
+            width="800" height="533" loading="lazy"
+            alt="A bright classroom with students working at their desks">
+        </div>
+
+        <div>
+          <header class="section-head section-head-left">
+            <p class="eyebrow">Why Choose Us</p>
+            <h2 id="why-title">Why parents choose Tunas</h2>
+          </header>
+
+          <ul class="features">
+            <li class="feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.8 0 4 2 4 5"/></svg>
+              </span>
+              <div>
+                <h3>Small class sizes</h3>
+                <p>A maximum of 6 students per class, so every child gets attention.</p>
+              </div>
+            </li>
+            <li class="feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              </span>
+              <div>
+                <h3>Experienced tutors</h3>
+                <p>Patient tutors with years of experience teaching the MOE syllabus.</p>
+              </div>
+            </li>
+            <li class="feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+              </span>
+              <div>
+                <h3>Monthly progress reports</h3>
+                <p>Clear updates on strengths, weak areas and next steps every month.</p>
+              </div>
+            </li>
+            <li class="feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1z"/></svg>
+              </span>
+              <div>
+                <h3>Free trial class</h3>
+                <p>Try a lesson first, with no obligation, to see if we are the right fit.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. FEES & PACKAGES (pricing table)
+         3 cards: stacked on mobile, side by side on desktop.
+         The middle card has .is-featured and a "Most Popular" badge.
+         ============================================================ -->
+    <section class="section" id="fees" aria-labelledby="fees-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Fees &amp; Packages</p>
+          <h2 id="fees-title">Simple monthly fees, no hidden costs</h2>
+          <p>Fees are per subject. Materials and progress reports are always included.</p>
+        </header>
+
+        <div class="pricing">
+          <article class="card price-card">
+            <h3>Primary</h3>
+            <p class="price-level">P1–P4</p>
+            <p class="price"><span class="price-amount">S$180</span> <span class="price-period">/ month</span></p>
+            <ul class="tick-list">
+              <li>4 lessons per month</li>
+              <li>1.5 hours per lesson</li>
+              <li>Worksheets &amp; materials</li>
+              <li>Monthly progress report</li>
+            </ul>
+            <a class="btn btn-secondary btn-block" href="#contact">Enquire now</a>
+          </article>
+
+          <article class="card price-card is-featured">
+            <span class="badge">Most Popular</span>
+            <h3>PSLE</h3>
+            <p class="price-level">P5–P6</p>
+            <p class="price"><span class="price-amount">S$240</span> <span class="price-period">/ month</span></p>
+            <ul class="tick-list">
+              <li>4 lessons per month</li>
+              <li>2 hours per lesson</li>
+              <li>Topical &amp; past-year papers</li>
+              <li>Monthly progress report</li>
+              <li>Free mock exam before PSLE</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#contact">Book a Free Trial</a>
+          </article>
+
+          <article class="card price-card">
+            <h3>Secondary</h3>
+            <p class="price-level">Sec 1–4</p>
+            <p class="price"><span class="price-amount">S$280</span> <span class="price-period">/ month</span></p>
+            <ul class="tick-list">
+              <li>4 lessons per month</li>
+              <li>2 hours per lesson</li>
+              <li>Notes &amp; timed practice papers</li>
+              <li>Monthly progress report</li>
+            </ul>
+            <a class="btn btn-secondary btn-block" href="#contact">Enquire now</a>
+          </article>
+        </div>
+
+        <p class="demo-note">Fees are for demo purposes.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. OUR TUTORS
+         Avatars are CSS circles with initials (no photos of real people).
+         Names are fictional.
+         ============================================================ -->
+    <section class="section section-tint" id="tutors" aria-labelledby="tutors-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Our Tutors</p>
+          <h2 id="tutors-title">Meet the team</h2>
+          <p>Friendly, patient and experienced, our tutors know how to make tricky topics click.</p>
+        </header>
+
+        <div class="grid grid-3">
+          <article class="card tutor-card">
+            <div class="avatar" aria-hidden="true">AT</div>
+            <h3>Ms Aria Tan</h3>
+            <p class="tutor-subjects">Primary &amp; PSLE Maths</p>
+            <p class="tutor-quals">B.Sc. Mathematics · 8 years teaching</p>
+            <p>Turns word problems into puzzles that students actually enjoy solving.</p>
+          </article>
+
+          <article class="card tutor-card">
+            <div class="avatar avatar-alt" aria-hidden="true">RH</div>
+            <h3>Mr Rizal Hakim</h3>
+            <p class="tutor-subjects">Secondary E-Math &amp; A-Math</p>
+            <p class="tutor-quals">B.Eng. · PGDE · 10 years teaching</p>
+            <p>Breaks down algebra step by step so no one gets left behind.</p>
+          </article>
+
+          <article class="card tutor-card">
+            <div class="avatar avatar-warm" aria-hidden="true">MK</div>
+            <h3>Ms Meera Krishnan</h3>
+            <p class="tutor-subjects">English (P1–Sec 4)</p>
+            <p class="tutor-quals">B.A. English Literature · 7 years teaching</p>
+            <p>Helps students find their voice in compositions and oral exams.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         8. CLASS SCHEDULE
+         A real <table> with <caption> and scope attributes so screen
+         readers announce "Saturday, 9:00 am" for each cell.
+         .table-scroll lets it scroll sideways on small screens.
+         ============================================================ -->
+    <section class="section" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Class Schedule</p>
+          <h2 id="schedule-title">Weekly timetable</h2>
+          <p>Classes are on weekday evenings and weekends. Swipe sideways on your phone to see every day.</p>
+        </header>
+
+        <!-- tabindex="0" lets keyboard users focus and scroll the table -->
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="schedule-caption">
+          <table class="timetable">
+            <caption id="schedule-caption">Weekly class timetable for Tunas Learning Hub</caption>
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">Mon</th>
+                <th scope="col">Tue</th>
+                <th scope="col">Wed</th>
+                <th scope="col">Thu</th>
+                <th scope="col">Fri</th>
+                <th scope="col">Sat</th>
+                <th scope="col">Sun</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">9:00 am</th>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td><span class="pill pill-pri">P3 Maths</span></td>
+                <td><span class="pill pill-psle">P6 English</span></td>
+              </tr>
+              <tr>
+                <th scope="row">11:30 am</th>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td><span class="pill pill-psle">P5 Maths</span></td>
+                <td><span class="pill pill-sec">Sec 4 E-Math</span></td>
+              </tr>
+              <tr>
+                <th scope="row">2:00 pm</th>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+                <td><span class="pill pill-sec">Sec 2 English</span></td>
+                <td><span class="pill pill-pri">P2 English</span></td>
+              </tr>
+              <tr>
+                <th scope="row">4:30 pm</th>
+                <td><span class="pill pill-pri">P4 Maths</span></td>
+                <td><span class="pill pill-pri">P1 English</span></td>
+                <td><span class="pill pill-pri">P3 English</span></td>
+                <td><span class="pill pill-pri">P2 Maths</span></td>
+                <td><span class="pill pill-psle">P5 English</span></td>
+                <td><span class="pill pill-sec">Sec 3 A-Math</span></td>
+                <td class="empty">–</td>
+              </tr>
+              <tr>
+                <th scope="row">7:00 pm</th>
+                <td><span class="pill pill-psle">P6 Maths</span></td>
+                <td><span class="pill pill-sec">Sec 1 Maths</span></td>
+                <td><span class="pill pill-sec">Sec 4 English</span></td>
+                <td><span class="pill pill-sec">Sec 3 E-Math</span></td>
+                <td><span class="pill pill-sec">Sec 4 A-Math</span></td>
+                <td class="empty">–</td>
+                <td class="empty">–</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Colour key: colour is never the only cue, the level is also written in each cell -->
+        <ul class="legend" aria-label="Colour key">
+          <li><span class="legend-dot pill-pri" aria-hidden="true"></span> Primary (P1–P4)</li>
+          <li><span class="legend-dot pill-psle" aria-hidden="true"></span> PSLE (P5–P6)</li>
+          <li><span class="legend-dot pill-sec" aria-hidden="true"></span> Secondary (Sec 1–4)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         9. TESTIMONIALS
+         Stars are decorative characters, so the wrapper has role="img"
+         and an aria-label that screen readers read instead.
+         ============================================================ -->
+    <section class="section section-tint" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Testimonials</p>
+          <h2 id="testimonials-title">What parents say</h2>
+        </header>
+
+        <div class="grid grid-3">
+          <figure class="card review-card">
+            <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              <p>“My son used to dread Maths. After three months at Tunas he actually asks to do practice papers!”</p>
+            </blockquote>
+            <figcaption><strong>Mrs Lim</strong><span>Parent of a P5 student</span></figcaption>
+          </figure>
+
+          <figure class="card review-card">
+            <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              <p>“The monthly reports are so helpful. I always know what my daughter is working on and where she needs help.”</p>
+            </blockquote>
+            <figcaption><strong>Mr Faizal</strong><span>Parent of a Sec 2 student</span></figcaption>
+          </figure>
+
+          <figure class="card review-card">
+            <div class="stars" role="img" aria-label="4 out of 5 stars">★★★★<span class="star-off">★</span></div>
+            <blockquote>
+              <p>“Small classes made a big difference. Her compositions have improved so much this year.”</p>
+            </blockquote>
+            <figcaption><strong>Mrs Devi</strong><span>Parent of a P3 student</span></figcaption>
+          </figure>
+        </div>
+
+        <p class="demo-note">Sample reviews for demo purposes.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         10. FAQ
+         Native <details>/<summary> accordion: opens and closes with no
+         JavaScript, and works with keyboard and screen readers.
+         The +/– icon is drawn with CSS (.faq-icon).
+         ============================================================ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <header class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do you offer trial classes?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-body">
+              <p>Yes! Every new student can join one trial class for free. Just WhatsApp us or fill in the form below and we will find a suitable slot.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What if my child misses a lesson?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-body">
+              <p>Let us know at least a day before and we will arrange a replacement class in another slot of the same level within the month.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How big are the classes?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-body">
+              <p>Each class has a maximum of 6 students, so tutors can check every child's work and give personal feedback.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do you track my child's progress?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-body">
+              <p>We send a short progress report every month covering topics done, test scores, strengths and areas to work on. You can also chat with the tutor after class.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I sign up?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-body">
+              <p>Book a free trial through WhatsApp or the form below. If your child enjoys the class, we will help you pick a regular slot and get started.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         11. CONTACT & FREE TRIAL
+         Left: address, hours, WhatsApp button and map.
+         Right: booking form (posts to Formspree).
+         ============================================================ -->
+    <section class="section section-tint" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Contact &amp; Free Trial</p>
+          <h2 id="contact-title">Book a free trial class</h2>
+          <p>Drop us a message and we will get back to you within one working day.</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info card">
+            <h3>Visit us</h3>
+            <!-- PLACEHOLDER ADDRESS: replace with the client's real address -->
+            <address>
+              Tunas Learning Hub<br>
+              Blk 123 Bedok North Street 1, #01-234<br>
+              Singapore 460123
+            </address>
+
+            <h3>Opening hours</h3>
+            <dl class="hours">
+              <div><dt>Mon – Fri</dt><dd>3:00 pm – 9:00 pm</dd></div>
+              <div><dt>Sat – Sun</dt><dd>8:30 am – 6:00 pm</dd></div>
+              <div><dt>Public holidays</dt><dd>Closed</dd></div>
+            </dl>
+
+            <!-- WhatsApp link: change 6500000000 to the client's number -->
+            <a class="btn btn-primary btn-block"
+               href="https://wa.me/6500000000?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20trial%20class"
+               target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+
+            <!-- MAP: change "Bedok,Singapore" in the src to the client's address or postal code -->
+            <div class="map-wrap">
+              <iframe
+                src="https://www.google.com/maps?q=Bedok,Singapore&output=embed"
+                title="Map showing Tunas Learning Hub in Bedok, Singapore"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <!--
+            BOOKING FORM (Formspree)
+            1. Sign up free at https://formspree.io and create a new form.
+            2. Copy your form ID (the part after /f/, e.g. "xyzabcd").
+            3. Replace YOUR_FORM_ID in the action below with it.
+            Submissions will then be emailed to the client.
+          -->
+          <form class="booking-form card" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <h3>Free trial booking form</h3>
+            <p class="form-hint">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+            <div class="field">
+              <label for="parent-name">Parent's name <span aria-hidden="true">*</span></label>
+              <input id="parent-name" name="parent_name" type="text" autocomplete="name" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="phone">Phone number <span aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                       placeholder="e.g. 9123 4567" required>
+              </div>
+              <div class="field">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="level">Child's level <span aria-hidden="true">*</span></label>
+                <select id="level" name="child_level" required>
+                  <option value="">Select a level</option>
+                  <optgroup label="Primary">
+                    <option>P1</option>
+                    <option>P2</option>
+                    <option>P3</option>
+                    <option>P4</option>
+                    <option>P5</option>
+                    <option>P6</option>
+                  </optgroup>
+                  <optgroup label="Secondary">
+                    <option>Sec 1</option>
+                    <option>Sec 2</option>
+                    <option>Sec 3</option>
+                    <option>Sec 4</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="field">
+                <label for="subject">Subject <span aria-hidden="true">*</span></label>
+                <select id="subject" name="subject" required>
+                  <option value="">Select a subject</option>
+                  <option>English</option>
+                  <option>Mathematics (Primary)</option>
+                  <option>E-Math</option>
+                  <option>A-Math</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4"
+                        placeholder="Preferred days, your child's school, anything we should know"></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Book My Free Trial</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       12. FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-logo">Tunas Learning Hub</p>
+        <p>Small-group Maths &amp; English tuition for P1 to Sec 4 in Bedok, Singapore.</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#subjects">Subjects</a></li>
+          <li><a href="#fees">Fees</a></li>
+          <li><a href="#tutors">Tutors</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Tunas Learning Hub. All rights reserved.</p>
+      <p>Website by <a href="https://mantapsites.github.io" target="_blank" rel="noopener">mantapsites</a></p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       FLOATING WHATSAPP BUTTON (all screen sizes, bottom-right)
+       Change 6500000000 to the client's number.
+       ============================================================ -->
+  <a class="whatsapp-float"
+     href="https://wa.me/6500000000?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20trial%20class"
+     target="_blank" rel="noopener"
+     aria-label="Chat with Tunas Learning Hub on WhatsApp (opens in a new tab)">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>
+      <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>
+    </svg>
+  </a>
+
+</body>
+</html>

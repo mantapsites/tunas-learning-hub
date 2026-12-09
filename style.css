@@ -1,0 +1,994 @@
+/* ==========================================================
+   Tunas Learning Hub: style.css
+   Mobile-first: base styles are for phones, then
+   @media (min-width: ...) blocks add tablet/desktop layouts.
+   Breakpoints: 48rem = 768px (tablet), 64rem = 1024px (desktop)
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. DESIGN TOKENS (CSS custom properties)
+   Change these to re-theme the whole site for another client.
+   ---------------------------------------------------------- */
+:root {
+  /* Colours */
+  --color-primary: #0f766e;        /* teal: links, headings accents (5.5:1 on white) */
+  --color-primary-dark: #115e59;   /* hover / footer */
+  --color-primary-light: #ccfbf1;  /* soft tints */
+  --color-accent: #f59e0b;         /* warm amber: main buttons */
+  --color-accent-dark: #d97706;    /* button hover */
+  --color-bg: #ffffff;
+  --color-bg-tint: #f0fdfa;        /* alternate section background */
+  --color-text: #1f2937;           /* body text (14:1 on white) */
+  --color-text-muted: #4b5563;     /* secondary text (7:1 on white) */
+  --color-border: #d1e7e4;
+  --color-on-accent: #1f2937;      /* dark text on amber passes AA */
+  --color-on-primary: #ffffff;
+
+  /* Fonts */
+  --font-heading: 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Shape and depth */
+  --radius-sm: 0.5rem;
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(15, 118, 110, 0.08);
+  --shadow: 0 6px 20px rgba(15, 50, 60, 0.08);
+  --shadow-lg: 0 14px 34px rgba(15, 50, 60, 0.14);
+
+  /* Layout */
+  --container: 72rem;
+  --header-height: 4.25rem;
+  --transition: 0.2s ease;
+}
+
+
+/* ----------------------------------------------------------
+   2. RESET & BASE
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Keeps section headings visible below the sticky header when jumping via links */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Smooth scrolling only for people who have not asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Turn off transitions for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 800; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+
+p { margin: 0 0 var(--space-4); }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  /* Fallback colour shown if an image fails to load */
+  background-color: var(--color-primary-light);
+}
+
+a { color: var(--color-primary); }
+a:hover { color: var(--color-primary-dark); }
+
+ul { margin: 0; padding: 0; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-accent-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ----------------------------------------------------------
+   3. LAYOUT HELPERS
+   ---------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.container-narrow { max-width: 48rem; }
+
+.section { padding-block: var(--space-8); }
+.section-tint { background: var(--color-bg-tint); }
+
+.section-head {
+  max-width: 40rem;
+  margin: 0 auto var(--space-6);
+  text-align: center;
+}
+.section-head p:last-child { color: var(--color-text-muted); margin-bottom: 0; }
+.section-head-left { text-align: left; margin-inline: 0; }
+
+/* Small uppercase label above headings */
+.eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Responsive grids: 1 column on mobile by default */
+.grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+  .container { padding-inline: var(--space-6); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 64rem) {
+  .section { padding-block: 5rem; }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+
+/* ----------------------------------------------------------
+   4. SKIP LINK & DEMO BANNER
+   ---------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--space-2); color: #fff; }
+
+/* DEMO BANNER: delete this rule (and the HTML) for real client sites */
+.demo-banner {
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-text);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+
+/* ----------------------------------------------------------
+   5. BUTTONS
+   ---------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;              /* comfortable tap target */
+  padding: var(--space-3) var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.btn-primary:hover { background: var(--color-accent-dark); color: var(--color-on-accent); }
+
+.btn-secondary {
+  background: #fff;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.btn-secondary:hover { background: var(--color-primary); color: var(--color-on-primary); }
+
+.btn-block { width: 100%; }
+
+
+/* ----------------------------------------------------------
+   6. HEADER & NAVIGATION (sticky)
+   ---------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+.logo-accent { color: var(--color-text); }
+.logo-mark { font-size: 1.4rem; }
+
+/* Hamburger button (mobile only) */
+.nav-toggle {
+  display: none;               /* shown only when JS runs, see .js rule below */
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  cursor: pointer;
+}
+.js .nav-toggle { display: inline-flex; }
+
+/* Three-line icon: one bar plus ::before and ::after */
+.nav-toggle-bar,
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+  display: block;
+  width: 1.4rem;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+.nav-toggle-bar { position: relative; }
+.nav-toggle-bar::before,
+.nav-toggle-bar::after { content: ''; position: absolute; left: 0; }
+.nav-toggle-bar::before { top: -7px; }
+.nav-toggle-bar::after { top: 7px; }
+
+/* Turn the bars into an X when open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu: a panel that drops below the header.
+   Without JS (.no-js) the links simply show, so the site still works. */
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.nav-list a {
+  display: block;
+  padding: var(--space-2) var(--space-1);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.nav-list a:hover { color: var(--color-primary); }
+
+.no-js .header-inner { flex-wrap: wrap; }
+
+.js .site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+}
+.js .site-nav.is-open { display: block; }
+.js .site-nav .nav-list {
+  flex-direction: column;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+.js .site-nav .nav-list a {
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Desktop nav: always visible in a row, no hamburger */
+@media (min-width: 64rem) {
+  .js .nav-toggle { display: none; }
+
+  .js .site-nav,
+  .js .site-nav.is-open {
+    display: block;
+    position: static;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .js .site-nav .nav-list {
+    flex-direction: row;
+    padding: 0;
+    gap: var(--space-5);
+  }
+  .js .site-nav .nav-list a {
+    padding: var(--space-2) 0;
+    border-bottom: 2px solid transparent;
+  }
+  .js .site-nav .nav-list a:hover { border-bottom-color: var(--color-accent); }
+}
+
+
+/* ----------------------------------------------------------
+   7. HERO
+   ---------------------------------------------------------- */
+.hero {
+  padding-block: var(--space-7) var(--space-8);
+  background: linear-gradient(180deg, var(--color-bg-tint) 0%, #fff 100%);
+}
+
+.hero-inner {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.hero-lead {
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+  max-width: 34rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.hero-points {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.hero-media img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 64rem) {
+  .hero-inner { grid-template-columns: 1.1fr 1fr; gap: var(--space-8); }
+  .hero { padding-block: var(--space-8) 5rem; }
+}
+
+
+/* ----------------------------------------------------------
+   8. CARDS (shared by subjects, fees, tutors, reviews)
+   ---------------------------------------------------------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Gentle lift on hover (not on the form or contact box) */
+.level-card:hover,
+.tutor-card:hover,
+.review-card:hover,
+.price-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+/* List with teal ticks */
+.tick-list { list-style: none; }
+.tick-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: var(--space-2);
+}
+.tick-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+
+/* ----------------------------------------------------------
+   9. SUBJECTS & LEVELS
+   ---------------------------------------------------------- */
+.level-card { border-top: 5px solid var(--color-primary); }
+.level-card p { color: var(--color-text-muted); }
+
+.level-tag {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+
+/* ----------------------------------------------------------
+   10. WHY CHOOSE US
+   ---------------------------------------------------------- */
+.why-inner {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.why-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.features {
+  list-style: none;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.feature {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+.feature h3 { margin-bottom: var(--space-1); }
+.feature p { margin: 0; color: var(--color-text-muted); }
+
+.feature-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+@media (min-width: 48rem) {
+  .features { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 64rem) {
+  .why-inner { grid-template-columns: 1fr 1.2fr; gap: var(--space-8); }
+}
+
+
+/* ----------------------------------------------------------
+   11. FEES & PACKAGES (pricing table)
+   ---------------------------------------------------------- */
+.pricing {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 26rem;              /* stacked cards don't get too wide on tablets */
+  margin-inline: auto;
+}
+
+.price-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) var(--space-5);
+}
+.price-card .tick-list { margin-bottom: var(--space-5); flex-grow: 1; }  /* pushes buttons to the same line */
+.price-card h3 { font-size: 1.4rem; margin-bottom: 0; }
+
+.price-level { color: var(--color-text-muted); margin-bottom: var(--space-3); }
+
+.price { margin-bottom: var(--space-5); }
+.price-amount {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+.price-period { color: var(--color-text-muted); }
+
+/* Highlighted middle card */
+.price-card.is-featured {
+  border: 3px solid var(--color-accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  .pricing {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
+    align-items: center;
+  }
+  .price-card.is-featured { transform: scale(1.04); }
+  .price-card.is-featured:hover { transform: scale(1.04) translateY(-4px); }
+}
+
+/* Small "for demo purposes" notes */
+.demo-note {
+  margin: var(--space-5) 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+
+/* ----------------------------------------------------------
+   12. TUTORS (CSS initials avatars)
+   ---------------------------------------------------------- */
+.tutor-card { text-align: center; }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 auto var(--space-4);
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  box-shadow: 0 0 0 6px var(--color-primary-light);
+}
+.avatar-alt { background: #1d4ed8; box-shadow: 0 0 0 6px #dbeafe; }
+.avatar-warm { background: #b45309; box-shadow: 0 0 0 6px #fef3c7; }
+
+.tutor-subjects { font-weight: 700; color: var(--color-primary-dark); margin-bottom: var(--space-1); }
+.tutor-quals { font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.tutor-card p:last-child { margin-bottom: 0; }
+
+
+/* ----------------------------------------------------------
+   13. CLASS SCHEDULE (accessible, scrollable table)
+   ---------------------------------------------------------- */
+/* The wrapper scrolls sideways; the table keeps a minimum width */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.timetable {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.timetable caption {
+  padding: var(--space-4);
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.timetable th,
+.timetable td {
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.timetable thead th {
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-heading);
+}
+
+/* Time column stays put while the days scroll past */
+.timetable tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--color-bg-tint);
+  text-align: left;
+  font-weight: 700;
+}
+
+.timetable .empty { color: #9ca3af; }
+
+/* Colour-coded class pills (text also says the level) */
+.pill {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.pill-pri { background: #ccfbf1; color: #134e4a; }
+.pill-psle { background: #fef3c7; color: #78350f; }
+.pill-sec { background: #dbeafe; color: #1e3a8a; }
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.legend li { display: flex; align-items: center; gap: var(--space-2); }
+.legend-dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+
+/* ----------------------------------------------------------
+   14. TESTIMONIALS
+   ---------------------------------------------------------- */
+.review-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stars {
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  color: #b45309;               /* darker amber so stars pass contrast */
+  margin-bottom: var(--space-3);
+}
+.star-off { color: #d1d5db; }
+
+.review-card blockquote {
+  margin: 0 0 var(--space-4);
+  flex-grow: 1;
+}
+
+.review-card figcaption {
+  display: flex;
+  flex-direction: column;
+}
+.review-card figcaption span {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+
+/* ----------------------------------------------------------
+   15. FAQ (details / summary accordion)
+   ---------------------------------------------------------- */
+.faq-list { display: grid; gap: var(--space-3); }
+
+.faq-item {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+.faq-item:hover { box-shadow: var(--shadow); }
+.faq-item[open] { border-color: var(--color-primary); }
+
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  list-style: none;            /* hides the default triangle */
+}
+.faq-item summary::-webkit-details-marker { display: none; }  /* Safari */
+.faq-item summary:focus-visible { outline-offset: -3px; border-radius: var(--radius); }
+
+/* Plus icon drawn with two bars; the vertical bar rotates flat when open = minus */
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  transition: transform var(--transition);
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 2px;
+  background: var(--color-primary-dark);
+  transform: translate(-50%, -50%);
+  transition: transform var(--transition);
+}
+.faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+.faq-item[open] .faq-icon { transform: rotate(180deg); }
+.faq-item[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+.faq-body { padding: 0 var(--space-5) var(--space-4); color: var(--color-text-muted); }
+.faq-body p { margin: 0; }
+
+
+/* ----------------------------------------------------------
+   16. CONTACT & FORM
+   ---------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.contact-info address {
+  font-style: normal;
+  margin-bottom: var(--space-5);
+}
+
+.hours { margin: 0 0 var(--space-5); }
+.hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  border-bottom: 1px dashed var(--color-border);
+}
+.hours dt { font-weight: 600; }
+.hours dd { margin: 0; color: var(--color-text-muted); }
+
+/* Responsive map: keeps a 4:3 shape at any width */
+.map-wrap {
+  margin-top: var(--space-5);
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--color-primary-light);   /* fallback while loading */
+}
+.map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Form fields */
+.form-hint { font-size: 0.9rem; color: var(--color-text-muted); }
+
+.field { display: flex; flex-direction: column; margin-bottom: var(--space-4); }
+.field-row { display: grid; gap: 0 var(--space-4); }
+
+.field label { font-weight: 600; margin-bottom: var(--space-1); }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: var(--space-3);
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+  border: 2px solid #9ca3af;    /* 3:1 contrast for form borders */
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field textarea { resize: vertical; min-height: 7rem; }
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.25);
+}
+
+/* Custom dropdown arrow for selects */
+.field select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f2937' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+}
+
+@media (min-width: 48rem) {
+  .field-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 64rem) {
+  .contact-grid { grid-template-columns: 1fr 1.3fr; align-items: start; }
+}
+
+
+/* ----------------------------------------------------------
+   17. FOOTER
+   ---------------------------------------------------------- */
+.site-footer {
+  background: var(--color-primary-dark);
+  color: #e6fffa;
+  padding-top: var(--space-7);
+  /* extra bottom space so the floating button never hides the credit */
+  padding-bottom: 5rem;
+}
+
+.site-footer a { color: #fff; }
+.site-footer a:hover { color: #fde68a; }
+
+.footer-inner {
+  display: grid;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: var(--space-2);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.9rem;
+}
+.footer-bottom p { margin: 0; }
+
+@media (min-width: 48rem) {
+  .footer-inner { grid-template-columns: 1fr 1fr; align-items: center; }
+  .footer-links { justify-content: flex-end; }
+}
+
+
+/* ----------------------------------------------------------
+   18. FLOATING WHATSAPP BUTTON
+   ---------------------------------------------------------- */
+.whatsapp-float {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #15803d;          /* green, 5:1 with white icon */
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition), background-color var(--transition);
+}
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  background: #166534;
+  color: #fff;
+}
+
+@media (min-width: 64rem) {
+  .whatsapp-float { right: var(--space-6); bottom: var(--space-6); }
+}
